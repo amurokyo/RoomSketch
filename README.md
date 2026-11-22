@@ -3,6 +3,9 @@
 > 纯离线 · 单文件 · 户型绘图工具
 > 户型绘制 / 家具图库 / Three.js 3D 预览 / PDF 多页导入 / 移动端适配 / 深浅双主题
 
+**在线预览：<https://amurokyo.github.io/RoomSketch/>**  
+`main` 分支更新后由 GitHub Actions 自动构建并部署到 GitHub Pages。
+
 一个**单 HTML 文件**的户型平面图绘制工具。无需安装、无需联网、无任何外部 CDN —— 把 `RoomSketch-2.0.2.html` 存到本地双击打开即可使用，也可以直接扔进 U 盘或内网共享给同事。
 
 ## ✨ 功能特性

@@ -66,9 +66,9 @@
           <datalist id="room-zones"><option v-for="z in ROOM_ZONES" :key="z" :value="z"></option></datalist>
         </div>
         <div class="field-row">
-          <div class="field"><label>填充颜色</label><input type="color" :value="selected.fill || '#2e6ed8'" :disabled="selectedLocked" @change="onProp('fill', $event)"></div>
-          <div class="field"><label>填充不透明度（{{ Math.round((selected.fillOpacity ?? 0.12) * 100) }}%）</label>
-            <input type="range" min="4" max="45" :value="Math.round((selected.fillOpacity ?? 0.12) * 100)" :disabled="selectedLocked" @change="onRoomOpacity($event)">
+          <div class="field"><label>填充颜色</label><input type="color" :value="selected.fill || '#dbe7f7'" :disabled="selectedLocked" @change="onProp('fill', $event)"></div>
+          <div class="field"><label>填充不透明度（{{ Math.round((selected.fillOpacity ?? 0.85) * 100) }}%）</label>
+            <input type="range" min="4" max="90" :value="Math.round((selected.fillOpacity ?? 0.85) * 100)" :disabled="selectedLocked" @change="onRoomOpacity($event)">
           </div>
         </div>
         <label class="checkline"><input type="checkbox" :checked="selected.includeInTotal !== false" :disabled="selectedLocked" @change="onRoomInclude($event)"> 计入面积统计</label>
@@ -256,7 +256,7 @@ function onRoomOpacity(e: Event): void {
   const o = selected.value;
   if (!o || o.type !== 'polyroom') return;
   if (isObjectLocked(state.doc, o)) { toast('房间所在图层已锁定'); return; }
-  o.fillOpacity = Math.max(0.04, Math.min(0.45, Number((e.target as HTMLInputElement).value) / 100));
+  o.fillOpacity = Math.max(0.04, Math.min(0.9, Number((e.target as HTMLInputElement).value) / 100));
   markDirty();
 }
 

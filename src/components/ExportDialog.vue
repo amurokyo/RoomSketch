@@ -166,6 +166,6 @@ async function doExport(): Promise<void> {
 </script>
 
 <style>
-.export-dlg .field select { width: 100%; box-sizing: border-box; padding: 6px; border: 1px solid #c4cede; border-radius: 6px; font-size: 13px; background: #fff; color: inherit; }
-.export-error { color: #c0392b; font-size: 13px; font-weight: 600; }
+.export-dlg .field select { width: 100%; box-sizing: border-box; padding: 6px; border: 1px solid var(--line); border-radius: 6px; font-size: 13px; background: var(--panel); color: var(--ink); }
+.export-error { color: var(--danger); font-size: 13px; font-weight: 600; }
 </style>

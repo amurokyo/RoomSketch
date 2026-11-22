@@ -1,7 +1,7 @@
 import type { PolyroomObject, RsObject } from './types.ts';
 import { polyArea } from './geometry.ts';
 
-export const ROOM_COLORS = ['#2e6ed8', '#159a9c', '#7a5af8', '#d97706', '#db5375', '#4b8b3b', '#0077b6', '#8d6e63'];
+export const ROOM_COLORS = ['#f6e0cf', '#dcebdc', '#f7ecc4', '#dbe7f7', '#eadff2', '#d7efe9', '#f9dede', '#e6e6da'];
 export const ROOM_ZONES = ['公共区', '办公区', '休息区', '服务区', '设备区', '其他'];
 
 export interface RoomStat {
@@ -38,7 +38,7 @@ export function collectRoomStats(objects: RsObject[]): RoomStats {
     name: o.label?.trim() || '未命名房间',
     zone: o.zone?.trim() || '未分区',
     areaMm2: polyArea(o.points),
-    color: o.fill || '#2e6ed8',
+    color: o.fill || '#dbe7f7',
     vertices: o.points.length,
     included: o.includeInTotal !== false,
   }));

@@ -215,7 +215,7 @@ function furnKindValue(): string {
 }
 
 function drawPreview(o: RsObject | null): void {
-  draftObj.value = o ? { ...o, id: 'draft', strokeColor: '#2874dc', fill: 'none' } as RsObject : null;
+  draftObj.value = o ? { ...o, id: 'draft', strokeColor: '#0e7a6d', fill: 'none' } as RsObject : null;
 }
 
 function updateFinishBtn(): void { /* 完成按钮由 drawing 的存在与否控制 */ }
@@ -231,7 +231,7 @@ function finishDraw(add = true): void {
     const minx = Math.min(...pts.map(p => p.x)), miny = Math.min(...pts.map(p => p.y));
     const roomCount = state.doc.objects.filter(o => o.type === 'polyroom').length;
     const color = ROOM_COLORS[roomCount % ROOM_COLORS.length];
-    addObject({ type: 'polyroom', x: minx, y: miny, points: pts.map(p => [p.x - minx, p.y - miny] as [number, number]), stroke: 12, strokeColor: color, fill: color, fillOpacity: 0.12, label: `房间 ${roomCount + 1}`, zone: '未分区', includeInTotal: true });
+    addObject({ type: 'polyroom', x: minx, y: miny, points: pts.map(p => [p.x - minx, p.y - miny] as [number, number]), stroke: 12, strokeColor: '#22303c', fill: color, fillOpacity: 0.85, label: `房间 ${roomCount + 1}`, zone: '未分区', includeInTotal: true });
   }
   drawing.value = null;
   drawPreview(null);
@@ -355,7 +355,7 @@ function onPointerMove(e: PointerEvent): void {
     if (drawing.value.kind === 'wall') {
       drawPreview({ type: 'wall', id: 'draft', x: 0, y: 0, points: [...drawing.value.points, dpe].map(pt => [pt.x, pt.y] as [number, number]), wallWidth: state.wallWidth || 120 } as RsObject);
     } else if (drawing.value.kind === 'room') {
-      drawPreview({ type: 'polyroom', id: 'draft', x: 0, y: 0, points: [...drawing.value.points, dpe].map(pt => [pt.x, pt.y] as [number, number]), stroke: 12, strokeColor: '#2874dc' } as RsObject);
+      drawPreview({ type: 'polyroom', id: 'draft', x: 0, y: 0, points: [...drawing.value.points, dpe].map(pt => [pt.x, pt.y] as [number, number]), stroke: 12, strokeColor: '#0e7a6d' } as RsObject);
     } else if (drawing.value.kind === 'shape') {
       const a = drawing.value.start, b = snap(p);
       const x = Math.min(a.x, b.x), y = Math.min(a.y, b.y);
@@ -421,7 +421,7 @@ function onPointerDown(e: PointerEvent): void {
       drawing.value.points.push(e.shiftKey ? p : orthoPoint(dprev, p, false));
     }
     if (kind === 'wall') drawPreview({ type: 'wall', id: 'draft', x: 0, y: 0, points: drawing.value.points.map(q => [q.x, q.y] as [number, number]), wallWidth: state.wallWidth || 120 } as RsObject);
-    else drawPreview({ type: 'polyroom', id: 'draft', x: 0, y: 0, points: drawing.value.points.map(q => [q.x, q.y] as [number, number]), stroke: 12, strokeColor: '#2874dc' } as RsObject);
+    else drawPreview({ type: 'polyroom', id: 'draft', x: 0, y: 0, points: drawing.value.points.map(q => [q.x, q.y] as [number, number]), stroke: 12, strokeColor: '#0e7a6d' } as RsObject);
     updateFinishBtn();
     return;
   }
@@ -523,7 +523,7 @@ function onPointerUp(e: PointerEvent): void {
       const placement = furniturePlacement(a, p, state.furnW || 1400, state.furnH || 700, 8 * pxPerUnit.value);
       const created = addObject({
         type: 'furniture', x: placement.x, y: placement.y, w: placement.w, h: placement.h,
-        label: furnLabel(), kind: furnKindValue(), stroke: 12, strokeColor: '#65758a', fill: '#e9eef5',
+        label: furnLabel(), kind: furnKindValue(), stroke: 12, strokeColor: '#22303c', fill: '#f7f8f4',
       }) as FurnitureObject;
       if (furnitureOverlap(created, visibleObjects.value)) toast('家具有重叠，已保留当前位置，可拖动微调；移动时支持边线 / 中心线吸附');
       else setStatus(placement.dragged ? '家具已按拖动尺寸布设' : '家具已按标准尺寸居中放置');

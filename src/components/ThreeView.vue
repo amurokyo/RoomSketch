@@ -198,20 +198,20 @@ onUnmounted(() => {
 </script>
 
 <style>
-.r3d-backdrop { display: none; position: fixed; inset: 0; background: rgba(240,243,248,.97); z-index: 90; flex-direction: column; }
+.r3d-backdrop { display: none; position: fixed; inset: 0; background: var(--bg); z-index: 90; flex-direction: column; }
 .r3d-backdrop.open { display: flex; }
-.r3d-bar { display: flex; align-items: center; gap: 12px; padding: 10px 16px; background: #fff; border-bottom: 1px solid #e3e7ef; font-size: 13.5px; flex-wrap: wrap; }
-.r3d-bar .r3d-hint { color: #8792a6; font-size: 12px; }
+.r3d-bar { display: flex; align-items: center; gap: 12px; padding: 10px 16px; background: var(--panel); border-bottom: 1px solid var(--line); font-size: 13.5px; flex-wrap: wrap; }
+.r3d-bar .r3d-hint { color: var(--ink2); font-size: 12px; }
 .r3d-bar .r3d-sp { flex: 1; }
 .r3d-wrap { flex: 1; min-height: 0; position: relative; }
 .r3d-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; touch-action: none; }
 .r3d-canvas:active { cursor: grabbing; }
-.r3d-fallback { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 24px; text-align: center; color: #3c4a5c; }
+.r3d-fallback { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 24px; text-align: center; color: var(--ink); }
 .r3d-fallback .r3d-title { font-size: 17px; font-weight: 700; margin: 0; }
 .r3d-fallback p { margin: 0; font-size: 14px; line-height: 1.7; max-width: 560px; }
 .r3d-fallback .r3d-stats { font-weight: 600; }
-.r3d-warns { text-align: left; font-size: 13px; color: #7a5c14; margin: 4px 0; }
-.app.dark .r3d-backdrop { background: rgba(4,9,20,.92); }
-.app.dark .r3d-bar { background: #0e1730; border-color: #1e2d4d; color: #e6edf8; }
-.app.dark .r3d-fallback { color: #b9c7dc; }
+.r3d-warns { text-align: left; font-size: 13px; color: var(--ink2); margin: 4px 0; }
+.app.dark .r3d-backdrop { background: var(--bg); }
+.app.dark .r3d-bar { background: var(--panel); border-color: var(--line); color: var(--ink); }
+.app.dark .r3d-fallback { color: var(--ink); }
 </style>

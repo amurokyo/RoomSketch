@@ -7,7 +7,7 @@
     <polyline v-else-if="o.type === 'polyline' || o.type === 'pdf' || o.type === 'line'" :points="pts(o.points)" fill="none" :stroke="stroke" :stroke-width="o.stroke ?? (o.type === 'pdf' ? 0.25 : 8)" stroke-linecap="round" stroke-linejoin="round" class="main-shape" :fill="o.closed ? (o.fill || 'none') : 'none'" />
     <!-- 房间 -->
     <template v-else-if="o.type === 'polyroom'">
-      <polygon :points="pts(o.points)" :fill="o.fill || '#2e6ed8'" :fill-opacity="o.fillOpacity ?? 0.12" :stroke="stroke" :stroke-width="sw ?? 10" stroke-linejoin="round" class="main-shape" />
+      <polygon :points="pts(o.points)" :fill="o.fill || '#dbe7f7'" :fill-opacity="o.fillOpacity ?? 0.85" :stroke="stroke" :stroke-width="sw ?? 10" stroke-linejoin="round" class="main-shape" />
       <text :x="centroid[0]" :y="centroid[1] - roomFontSize * 0.25" text-anchor="middle" :font-size="roomFontSize" :fill="stroke" paint-order="stroke" stroke="#ffffff" stroke-opacity="0.82" :stroke-width="roomFontSize * 0.1" pointer-events="none">{{ roomText.name }}</text>
       <text :x="centroid[0]" :y="centroid[1] + roomFontSize * 0.9" text-anchor="middle" :font-size="roomFontSize * 0.68" :fill="stroke" paint-order="stroke" stroke="#ffffff" stroke-opacity="0.82" :stroke-width="roomFontSize * 0.08" pointer-events="none">{{ roomText.area }}</text>
     </template>
