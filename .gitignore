@@ -3,3 +3,9 @@ dist/
 *-Offline.zip
 *.local
 .DS_Store
+.idea/
+.vscode/
+Thumbs.db
+*.log
+.vite/
+.env
