@@ -72,6 +72,7 @@ python3 -m http.server 8080
 - 单 HTML 文件，约 2.5MB（Vue 3.5.22 + pdfjs-dist 4.10.38 + three 0.182.0 全部内联），零 CDN、零运行时网络请求
 - SVG 绘图画布 + Three.js WebGL 三维渲染（WebGL 不可用时降级提示）
 - 源码见 `src/`（Vue 3 + TypeScript + Vite 6），构建：`npm run build`；测试：`npm test`
+- 构建需要 Node.js 20.19+（与 CI 一致）
 
 ## ✅ 测试
 
